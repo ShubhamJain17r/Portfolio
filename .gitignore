@@ -1,6 +1,8 @@
 # Resume (Private - Do NOT push to GitHub)
-resume.tex
-resume.pdf
+resume/
+resume.*
+resume*
+*.tex
 *.pdf
 *.bak
 *.aux
@@ -12,6 +14,9 @@ resume.pdf
 *.toc
 *.bbl
 *.blg
+CLAIM_VERIFICATION.md
+MASTER_RESUME_STRATEGY.md
+CHANGELOG.md
 
 # OS and Editor files
 .DS_Store
