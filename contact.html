@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact Shubham Jain — Hardware & Robotics.">
+  <meta name="description" content="Contact Shubham Jain — Robotics, Embedded Systems, Research & Software Engineering.">
   <title>Contact — Shubham Jain</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +22,8 @@
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="projects.html" class="nav-link">Projects</a></li>
         <li><a href="research.html" class="nav-link">Journey & Goals</a></li>
-        <li><a href="hardware.html" class="nav-link">Hardware Lab</a></li>
+        <li><a href="hardware.html" class="nav-link">Hardware & Sim</a></li>
+        <li><a href="resume.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">Resume</a></li>
         <li><a href="contact.html" class="nav-link active">Contact</a></li>
       </ul>
     </div>
@@ -30,23 +31,35 @@
 
   <!-- Main Content -->
   <main class="main-content">
-    
+
     <div class="page-header">
       <h1 class="page-title">Contact</h1>
       <p class="page-subtitle">
-        Feel free to reach out if you'd like to talk about hardware engineering, robotics research, or collaboration.
+        Currently seeking 6–12 month or Summer 2027 internships. Reach out regarding robotics research, embedded systems, or software engineering opportunities.
       </p>
     </div>
 
+    <!-- Resume Download Banner -->
+    <div class="resume-banner">
+      <div class="resume-banner-text">
+        <h2>Resumes (1-Page A4 PDF)</h2>
+        <p>Choose the Robotics / Research CV or the Software Engineering / Full-Stack resume.</p>
+      </div>
+      <div class="resume-banner-actions">
+        <a href="resume.pdf" class="btn-resume" target="_blank" rel="noopener noreferrer">Download Robotics / Research (PDF) ↗</a>
+        <a href="resume_swe.pdf" class="btn-resume-secondary" target="_blank" rel="noopener noreferrer">Download SWE Resume (PDF) ↗</a>
+      </div>
+    </div>
+
     <div class="contact-layout">
-      
+
       <!-- Direct Links -->
       <div class="contact-box">
         <h2>Direct Contact</h2>
         <p>The fastest way to reach me is by email or through my profiles below:</p>
 
         <div class="contact-links-list">
-          
+
           <!-- Email Row with Copy Button -->
           <div class="contact-row">
             <div class="contact-row-left">
@@ -124,6 +137,7 @@
         <li><a href="https://github.com/ShubhamJain17r" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/shubham-jain-017x/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://leetcode.com/u/Shubham_jain_017x/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -163,15 +177,15 @@
         const name = document.getElementById('formName').value.trim();
         const email = document.getElementById('formEmail').value.trim();
         const msg = document.getElementById('formMessage').value.trim();
-        
+
         const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
         const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
-        
+
         window.location.href = `mailto:shubhamjain00050@gmail.com?subject=${subject}&body=${body}`;
-        
+
         if (statusDiv) {
           statusDiv.textContent = 'Opening your email client...';
-          statusDiv.style.color = 'var(--accent)';
+          statusDiv.style.color = 'var(--text-accent)';
           statusDiv.style.display = 'block';
         }
       });

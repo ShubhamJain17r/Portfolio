@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shubham Jain — Hardware Engineering, Embedded Systems, and Robotics.">
+  <meta name="description" content="Shubham Jain — Robotics, Reinforcement Learning, Physics Simulation, Embedded C++17, and Software Engineering.">
   <title>Shubham Jain</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +22,8 @@
         <li><a href="index.html" class="nav-link active">Home</a></li>
         <li><a href="projects.html" class="nav-link">Projects</a></li>
         <li><a href="research.html" class="nav-link">Journey & Goals</a></li>
-        <li><a href="hardware.html" class="nav-link">Hardware Lab</a></li>
+        <li><a href="hardware.html" class="nav-link">Hardware & Sim</a></li>
+        <li><a href="resume.pdf" class="nav-link" target="_blank" rel="noopener noreferrer">Resume</a></li>
         <li><a href="contact.html" class="nav-link">Contact</a></li>
       </ul>
     </div>
@@ -30,24 +31,30 @@
 
   <!-- Main Content -->
   <main class="main-content">
-    
+
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-intro">Hello, I'm</div>
       <h1 class="hero-name">Shubham Jain</h1>
       <p class="hero-text">
-        I am a 3rd-year undergraduate student at <strong>GLA University</strong> (5th semester, CPI 8.7) and spent my 3rd semester as a <strong>visiting student at IIT Gandhinagar</strong>. 
-        I love tinkering with hardware, building embedded systems, designing PCBs, and working on robotics projects.
+        I am a 3rd-year undergraduate student at <strong>GLA University</strong> (6th semester, CPI 8.7) and spent my 3rd semester as a <strong>visiting student at IIT Gandhinagar</strong>.
+        I build robotic manipulation systems, MuJoCo physics simulations, zero-heap bare-metal C++17 firmware, and full-stack software tools.
       </p>
       <p class="hero-text">
-        Right now, I am the <strong>Lead Hardware Engineer at Dhritam</strong> (a medical technology startup) where I work on mixed-signal hardware design and bio-signal acquisition. 
-        Looking forward, I aim to pursue an <strong>MS by Research in Robotics at IIIT Hyderabad</strong>, and eventually a Ph.D. in robotics.
+        Right now, I serve as the <strong>Lead Hardware Engineer at Dhritam</strong> (a medical technology startup), leading ESP32 embedded architecture, KiCad 4-layer mixed-signal PCB design, and BLE sensor firmware.
+        Looking forward, I aim to pursue an <strong>MS by Research / Ph.D. in Robotics (Reinforcement Learning, Simulation, and Autonomous Systems)</strong>.
       </p>
-      
+      <div class="hero-status">Currently seeking 6–12 month or Summer 2027 internships.</div>
+
+      <div class="hero-cta-row">
+        <a href="resume.pdf" class="btn-resume" target="_blank" rel="noopener noreferrer">Download Resume (PDF) ↗</a>
+        <a href="resume_swe.pdf" class="btn-resume-secondary" target="_blank" rel="noopener noreferrer">SWE Resume (PDF) ↗</a>
+      </div>
+
       <div class="hero-links">
         <a href="projects.html" class="hero-link">View Projects →</a>
         <a href="research.html" class="hero-link">Academic Journey & Goals →</a>
-        <a href="hardware.html" class="hero-link">Hardware & Tools →</a>
+        <a href="hardware.html" class="hero-link">Hardware & Sim Lab →</a>
         <a href="contact.html" class="hero-link">Get in Touch →</a>
       </div>
     </section>
@@ -57,7 +64,7 @@
       <div class="highlight-item">
         <div class="highlight-label">Academics</div>
         <div class="highlight-value">8.7 CPI</div>
-        <div class="highlight-note">GLA University (3rd Yr, 5th Sem)</div>
+        <div class="highlight-note">GLA University (3rd Yr, 6th Sem)</div>
       </div>
 
       <div class="highlight-item">
@@ -75,7 +82,7 @@
       <div class="highlight-item">
         <div class="highlight-label">Problem Solving</div>
         <div class="highlight-value">350+ Solved</div>
-        <div class="highlight-note">LeetCode Algorithms & Data Structures</div>
+        <div class="highlight-note">LeetCode C++ Algorithms & DS</div>
       </div>
 
       <div class="highlight-item">
@@ -83,79 +90,120 @@
         <div class="highlight-value">Finalist</div>
         <div class="highlight-note">JPMorganChase Code For Good 2026</div>
       </div>
+
+      <div class="highlight-item">
+        <div class="highlight-label">ML Challenge</div>
+        <div class="highlight-value">0.8447 Val F₀.₅</div>
+        <div class="highlight-note">Amazon ML Challenge 2026</div>
+      </div>
     </div>
 
     <!-- Featured Projects -->
     <section class="section">
       <div class="section-title">
         <span>Selected Projects</span>
-        <a href="projects.html">All Projects (6) →</a>
+        <a href="projects.html">All Projects (8) →</a>
       </div>
 
       <div class="projects-list">
-        
-        <!-- Project 1: xArm 1S -->
+
+        <!-- Project 1: 3-xArm Swarm -->
         <article class="project-item">
           <div class="project-header">
-            <h3 class="project-title">xArm 1S Color Sorting Robot</h3>
-            <span class="project-meta-label">Robotics & Kinematics</span>
+            <h3 class="project-title">3-xArm Collaborative Vision-Guided Sorting Swarm</h3>
+            <span class="project-meta-label">Robotics, Simulation & RL</span>
+          </div>
+          <div class="project-media">
+            <img src="assets/xarm-swarm-isometric.jpeg" alt="Isometric view of the three-arm Hiwonder xArm 1S collaborative sorting arena with overhead camera and corner ArUco markers" class="project-thumb">
           </div>
           <p class="project-description">
-            A 6-DOF robotic arm automation project that detects objects using OpenCV color thresholding (HSV) and calculates inverse kinematics to pick, orient, and place colored items into target zones.
+            MuJoCo/MJX digital twin and non-ROS control stack for three collaborative Hiwonder xArm 1S manipulators with a compiled C++17 (<code>pybind11</code>/Eigen3) 3D capsule CBF-MPPI safety filter (&ge;90 mm clearance), Blocker-DAG arbitration, and an optional GAT-MAPPO RL policy. Validated at <strong>99.68% (9,968/10,000)</strong> across a 10,000-scenario stress suite with live <code>:8080</code> FastAPI/WebSocket telemetry.
           </p>
           <div class="project-tags">
-            <span class="tag">Robotics</span>
-            <span class="tag">Inverse Kinematics</span>
-            <span class="tag">Python</span>
-            <span class="tag">OpenCV</span>
-            <span class="tag">Serial UART</span>
+            <span class="tag">MuJoCo / MJX</span>
+            <span class="tag">C++17</span>
+            <span class="tag">CBF-MPPI</span>
+            <span class="tag">Reinforcement Learning</span>
+            <span class="tag">pybind11</span>
           </div>
           <div class="project-actions">
-            <span class="confidential-notice">Private repository (Making public soon)</span>
+            <a href="https://github.com/ShubhamJain17r/Sem-5-mini-project" target="_blank" rel="noopener noreferrer">
+              Physical xArm Base ↗
+            </a>
+            <span class="confidential-notice">3-xArm-swarm repository publishing soon</span>
           </div>
         </article>
 
-        <!-- Project 2: STM32 Line Follower -->
+        <!-- Project 2: Rubik's Cube Solver -->
         <article class="project-item">
           <div class="project-header">
-            <h3 class="project-title">STM32 Autonomous High-Speed Line Follower</h3>
-            <span class="project-meta-label">Robotics & Control</span>
+            <h3 class="project-title">Rubik's Cube Solver & Neural Search Engine</h3>
+            <span class="project-meta-label">C++20, Search & RL</span>
           </div>
           <p class="project-description">
-            Autonomous competition robot on STM32F446RE: bare-metal C++ closed-loop PID control, dual hardware quadrature encoders, 20 kHz ultrasonic PWM motor drive, 8-channel optical sensor array, and custom modular PCB hardware.
+            Clean-room C++20 Rubik's Cube engine (zero prebuilt cube libraries) with <code>pybind11</code> and WebAssembly bindings, a 3-invariant solvability validator, Two-Phase solver (500/500 solved, 20.41 mean HTM moves in 50.1 ms/cube), optimal IDA* + symmetry-reduced Pattern Databases (140/140 verified, depths 1–14), and PyTorch GPU-batched beam search (500/500 solved, 19.80 mean moves).
           </p>
           <div class="project-tags">
-            <span class="tag">STM32F446RE</span>
-            <span class="tag">PID Control</span>
-            <span class="tag">Embedded C++</span>
-            <span class="tag">Quadrature Encoders</span>
-            <span class="tag">PCB Design</span>
+            <span class="tag">C++20</span>
+            <span class="tag">pybind11</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">IDA* & PDBs</span>
+            <span class="tag">Beam Search</span>
           </div>
           <div class="project-actions">
-            <a href="https://github.com/ShubhamJain17r/STM32-Line-Follower-Robot" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/ShubhamJain17r/Rubik-Cube-Solver" target="_blank" rel="noopener noreferrer">
               GitHub Repository ↗
             </a>
           </div>
         </article>
 
-        <!-- Project 3: STM32 Library -->
+        <!-- Project 3: 4-Tier Bare-Metal C++17 STM32 Stack -->
         <article class="project-item">
           <div class="project-header">
-            <h3 class="project-title">STM32 Bare-Metal Peripheral Drivers Library</h3>
-            <span class="project-meta-label">Embedded Firmware</span>
+            <h3 class="project-title">4-Tier Bare-Metal C++17 STM32 Robotics Stack</h3>
+            <span class="project-meta-label">Embedded C++17 & Control</span>
           </div>
           <p class="project-description">
-            A bare-metal C library targeting STM32 (ARM Cortex-M) microcontrollers written directly on top of CMSIS register definitions without vendor HAL layers. Implements drivers for USART (DMA circular buffer mode), SPI, I2C, and general-purpose timers for deterministic execution and tiny binary size.
+            Zero-heap bare-metal C++17 stack (<code>constexpr</code> CMSIS register templates, <code>-fno-exceptions</code>, <code>-fno-rtti</code>) spanning MCU HAL, component drivers, host-testable algorithms (6/6 CTest passing), and a 180 MHz STM32F446RE line follower featuring circular DMA ADC1, hardware quadrature encoders, 20 kHz PWM, and 1 kHz discrete PID control.
           </p>
           <div class="project-tags">
-            <span class="tag">Embedded C</span>
-            <span class="tag">STM32</span>
-            <span class="tag">ARM Cortex-M</span>
-            <span class="tag">CMSIS Registers</span>
-            <span class="tag">DMA</span>
+            <span class="tag">Bare-Metal C++17</span>
+            <span class="tag">STM32F446RE</span>
+            <span class="tag">CMSIS Templates</span>
+            <span class="tag">Circular DMA</span>
+            <span class="tag">CMake / CTest</span>
           </div>
           <div class="project-actions">
             <a href="https://github.com/ShubhamJain17r/STM32-Library" target="_blank" rel="noopener noreferrer">
+              STM32-Library (HAL) ↗
+            </a>
+            <a href="https://github.com/ShubhamJain17r/STM32-Line-Follower-Robot" target="_blank" rel="noopener noreferrer">
+              Line Follower Robot ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4: NagarPulse UP -->
+        <article class="project-item">
+          <div class="project-header">
+            <h3 class="project-title">NagarPulse UP — Civic PWA & Dispatch Platform</h3>
+            <span class="project-meta-label">Full-Stack, GIS & Optimization</span>
+          </div>
+          <p class="project-description">
+            Hindi-first offline-capable Citizen PWA and 5-tab Municipal Command Dashboard built with Next.js, TypeScript, and PostgreSQL (Neon/PGlite). Combines H3 spatial clustering, explainable priority scoring, multimodal Gemini AI triage, Clarke-Wright + 2-Opt CVRP fleet routing, and MapLibre + deck.gl visualization (66 Vitest + 8 Playwright E2E tests).
+          </p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">H3 & CVRP</span>
+            <span class="tag">Gemini AI</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://nagarpulse-theta.vercel.app" target="_blank" rel="noopener noreferrer">
+              Live Demo (Vercel) ↗
+            </a>
+            <a href="https://github.com/ShubhamJain17r/NagarPulse" target="_blank" rel="noopener noreferrer">
               GitHub Repository ↗
             </a>
           </div>
@@ -174,6 +222,7 @@
         <li><a href="https://github.com/ShubhamJain17r" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/shubham-jain-017x/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://leetcode.com/u/Shubham_jain_017x/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
