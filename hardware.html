@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hardware lab, microcontrollers, PCB design tools, MuJoCo simulation, edge AI, and RL stack used by Shubham Jain.">
+  <meta name="description" content="Hardware lab, microcontrollers, PCB design tools, MuJoCo simulation, computer vision, and control stack used by Shubham Jain.">
   <title>Hardware & Simulation Lab — Shubham Jain</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -35,25 +35,25 @@
     <div class="page-header">
       <h1 class="page-title">Hardware & Simulation Lab</h1>
       <p class="page-subtitle">
-        Microcontrollers, PCB design workflows, lab instruments, 3D modeling tools, and the MuJoCo / RL simulation stack I use across projects.
+        Microcontrollers, PCB design workflows, lab instruments, 3D modeling tools, and the MuJoCo / vision / control stack I use across projects.
       </p>
     </div>
 
-    <!-- Simulation, Edge AI & RL Stack -->
+    <!-- Simulation, Vision & Control Stack -->
     <section class="section" style="margin-bottom: 2.25rem;">
-      <div class="section-title">Simulation, Edge AI & RL Stack</div>
+      <div class="section-title">Simulation, Vision & Control Stack</div>
       <div class="info-card">
         <ul>
-          <li><span>MuJoCo & MJX (JAX)</span> <span>3D physics twin & vectorized rollouts</span></li>
-          <li><span>ROS 2 (Humble) & RViz2</span> <span>URDF modeling & node pipelines</span></li>
-          <li><span>C++17 / C++20</span> <span>pybind11, Eigen3, zero-heap firmware</span></li>
-          <li><span>PyTorch & RL</span> <span>Policy/diffusion beam search & MAPPO</span></li>
-          <li><span>CMake, CTest & Docker</span> <span>Reproducible builds & CI testing</span></li>
-          <li><span>Edge Compute</span> <span>Raspberry Pi 5 & Jetson deployment</span></li>
+          <li><span>MuJoCo Digital Twin</span> <span>3D physics simulation & offscreen rendering</span></li>
+          <li><span>C++17 (pybind11 & Eigen3)</span> <span>Safety filters & zero-heap firmware</span></li>
+          <li><span>OpenCV (ArUco & solvePnP)</span> <span>Homography & 3D parallax correction</span></li>
+          <li><span>Control & Arbitration</span> <span>3D capsule safety filter, 1 kHz PID, Blocker-DAG</span></li>
+          <li><span>ROS 2 (Humble) & RViz2</span> <span>URDF modeling & manipulator pipelines</span></li>
+          <li><span>Build & Edge Tooling</span> <span>CMake, CTest, pytest, Docker, Raspberry Pi 5</span></li>
         </ul>
         <figure class="sim-preview">
-          <img src="assets/xarm-swarm-mujoco.png" alt="MuJoCo 3D isometric and top-down overhead digital twin views of the 3-xArm sorting swarm arena">
-          <figcaption>MuJoCo digital twin — 3D isometric & top-down overhead views of the 3-xArm sorting arena (99.68% pass rate across 10,000 scenarios, 90.0 mm min CBF clearance).</figcaption>
+          <img src="assets/xarm-swarm-mujoco.png" alt="MuJoCo 3D isometric and top-down overhead digital twin views of the 3-xArm sorting workcell arena">
+          <figcaption>MuJoCo digital twin — 3D isometric & top-down overhead views of the 3-xArm sorting workcell (94/94 pytest, 14/14 7-tier smoke, 99.68% historical 10k Colab sweep).</figcaption>
         </figure>
       </div>
     </section>
@@ -64,10 +64,10 @@
       <div class="info-card">
         <div class="info-card-title">Microcontrollers & Architecture</div>
         <ul>
-          <li><span>STM32 (ARM Cortex-M4/M3)</span> <span>Bare-metal C++17 & CMSIS</span></li>
+          <li><span>STM32 (ARM Cortex-M4F)</span> <span>Bare-metal C++17 & CMSIS</span></li>
           <li><span>ESP32 / ESP32-C3 / S3</span> <span>Wi-Fi & BLE 5.0</span></li>
           <li><span>AVR / ATmega</span> <span>Embedded C</span></li>
-          <li><span>DMA Controllers</span> <span>Circular ADC & buffers</span></li>
+          <li><span>DMA Controllers</span> <span>Circular ADC1 & isolated ADC2</span></li>
           <li><span>Hardware Timers</span> <span>PWM, IC & quadrature encoders</span></li>
         </ul>
       </div>
@@ -114,7 +114,7 @@
       <div class="section-title">Protocols & Interfaces</div>
       <div class="info-card">
         <ul>
-          <li><span>UART / USART</span> <span>Servo communication, HC-05 Bluetooth SPP, debug telemetry</span></li>
+          <li><span>UART / USART</span> <span>Lock-free SPSC ring buffer, HC-05 Bluetooth SPP, debug telemetry</span></li>
           <li><span>USB-HID</span> <span>Deterministic multi-arm Hiwonder xArm 1S control</span></li>
           <li><span>SPI</span> <span>High-speed peripheral communication (AFEs, flash, displays)</span></li>
           <li><span>I2C</span> <span>Sensor interfacing (IMUs, temperature, OLEDs, timeout recovery)</span></li>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shubham Jain — Robotics, Reinforcement Learning, Physics Simulation, Embedded C++17, and Software Engineering.">
+  <meta name="description" content="Shubham Jain — Robotics, MuJoCo Physics Simulation, Edge Computer Vision, and Bare-Metal C++17 Embedded Systems.">
   <title>Shubham Jain</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -38,7 +38,7 @@
       <h1 class="hero-name">Shubham Jain</h1>
       <p class="hero-text">
         I am a 3rd-year undergraduate student at <strong>GLA University</strong> (6th semester, CPI 8.7) and spent my 3rd semester as a <strong>visiting student at IIT Gandhinagar</strong>.
-        I build robotic manipulation systems, MuJoCo physics simulations, zero-heap bare-metal C++17 firmware, and full-stack software tools.
+        I build robotic manipulation workcells, MuJoCo physics simulations, edge computer vision pipelines, and zero-heap bare-metal C++17 embedded controllers.
       </p>
       <p class="hero-text">
         Right now, I serve as the <strong>Lead Hardware Engineer at Dhritam</strong> (a medical technology startup), leading ESP32 embedded architecture, KiCad 4-layer mixed-signal PCB design, and BLE sensor firmware.
@@ -48,7 +48,6 @@
 
       <div class="hero-cta-row">
         <a href="resume.pdf" class="btn-resume" target="_blank" rel="noopener noreferrer">Download Resume (PDF) ↗</a>
-        <a href="resume_swe.pdf" class="btn-resume-secondary" target="_blank" rel="noopener noreferrer">SWE Resume (PDF) ↗</a>
       </div>
 
       <div class="hero-links">
@@ -102,56 +101,60 @@
     <section class="section">
       <div class="section-title">
         <span>Selected Projects</span>
-        <a href="projects.html">All Projects (8) →</a>
+        <a href="projects.html">All Projects (6) →</a>
       </div>
 
       <div class="projects-list">
 
-        <!-- Project 1: 3-xArm Swarm -->
+        <!-- Project 1: 3-xArm Collaborative Workcell -->
         <article class="project-item">
           <div class="project-header">
-            <h3 class="project-title">3-xArm Collaborative Vision-Guided Sorting Swarm</h3>
-            <span class="project-meta-label">Robotics, Simulation & RL</span>
+            <h3 class="project-title">3-xArm Collaborative Workcell & MuJoCo Digital Twin</h3>
+            <span class="project-meta-label">Robotics, Simulation & Safety</span>
           </div>
-          <div class="project-media">
-            <img src="assets/xarm-swarm-isometric.jpeg" alt="Isometric view of the three-arm Hiwonder xArm 1S collaborative sorting arena with overhead camera and corner ArUco markers" class="project-thumb">
-          </div>
+          <figure class="project-media">
+            <img src="assets/sim_demo.gif" alt="Animated MuJoCo simulation of three collaborative Hiwonder xArm 1S manipulators executing parallel cross-arena cylinder sorting with zero knockovers" class="project-thumb">
+            <figcaption>MuJoCo cross-arena sorting demo — 6/6 sorted, 0 knockovers, min inter-arm clearance 96.7 mm (~5&times; speed).</figcaption>
+          </figure>
           <p class="project-description">
-            MuJoCo/MJX digital twin and non-ROS control stack for three collaborative Hiwonder xArm 1S manipulators with a compiled C++17 (<code>pybind11</code>/Eigen3) 3D capsule CBF-MPPI safety filter (&ge;90 mm clearance), Blocker-DAG arbitration, and an optional GAT-MAPPO RL policy. Validated at <strong>99.68% (9,968/10,000)</strong> across a 10,000-scenario stress suite with live <code>:8080</code> FastAPI/WebSocket telemetry.
+            Non-ROS MuJoCo digital twin and swappable-HAL control engine (<code>MuJoCoHAL</code> / <code>RealHIDHAL</code>) for three collaborative 6-DOF Hiwonder xArm 1S manipulators. Combines a compiled C++17 (<code>pybind11</code>/Eigen3) deterministic 3D capsule safety filter (&ge;90.0 mm clearance), Blocker-DAG arbitration, and 3! Dynamic Color Allocation. Verified with <strong>94/94 pytest</strong>, 0.48 mm FK/IK RMSE, <strong>14/14</strong> 7-tier smoke, and 99.68% historical 10k Colab sweep; physical 3-arm hardware commissioning in progress (Jan 2027).
           </p>
           <div class="project-tags">
-            <span class="tag">MuJoCo / MJX</span>
+            <span class="tag">MuJoCo</span>
             <span class="tag">C++17</span>
-            <span class="tag">CBF-MPPI</span>
-            <span class="tag">Reinforcement Learning</span>
-            <span class="tag">pybind11</span>
+            <span class="tag">pybind11 / Eigen3</span>
+            <span class="tag">3D Capsule Safety Filter</span>
+            <span class="tag">FastAPI / Docker</span>
           </div>
           <div class="project-actions">
-            <a href="https://github.com/ShubhamJain17r/Sem-5-mini-project" target="_blank" rel="noopener noreferrer">
-              Physical xArm Base ↗
+            <a href="https://github.com/ShubhamJain17r/xarm-swarm-mujoco" target="_blank" rel="noopener noreferrer">
+              GitHub Repository ↗
             </a>
-            <span class="confidential-notice">3-xArm-swarm repository publishing soon</span>
           </div>
         </article>
 
-        <!-- Project 2: Rubik's Cube Solver -->
+        <!-- Project 2: Edge Vision Pick-and-Place Workcell -->
         <article class="project-item">
           <div class="project-header">
-            <h3 class="project-title">Rubik's Cube Solver & Neural Search Engine</h3>
-            <span class="project-meta-label">C++20, Search & RL</span>
+            <h3 class="project-title">Edge-Deployed Vision-Guided Pick-and-Place Workcell</h3>
+            <span class="project-meta-label">Edge Vision & Manipulation</span>
           </div>
+          <figure class="project-media">
+            <img src="assets/vision_homography_parallax_demo.png" alt="ArUco planar homography, 25 mm padded warp, and 3D parallax correction reducing mean localization error from 8.61 mm to 1.39 mm" class="project-thumb">
+            <figcaption>4-point ArUco homography + solvePnP 3D parallax correction: 8.61 mm &rarr; 1.39 mm mean error (84% reduction).</figcaption>
+          </figure>
           <p class="project-description">
-            Clean-room C++20 Rubik's Cube engine (zero prebuilt cube libraries) with <code>pybind11</code> and WebAssembly bindings, a 3-invariant solvability validator, Two-Phase solver (500/500 solved, 20.41 mean HTM moves in 50.1 ms/cube), optimal IDA* + symmetry-reduced Pattern Databases (140/140 verified, depths 1–14), and PyTorch GPU-batched beam search (500/500 solved, 19.80 mean moves).
+            Headless industrial-style pick-and-place workcell deployed on a <strong>Raspberry Pi 5</strong> (4 GB RAM, RAM-only frame processing, 10 FPS MJPEG HUD) driving a physical Hiwonder xArm 1S over USB-HID/UART. Features 4-point ArUco homography with <code>solvePnP</code> 3D parallax correction, analytical cylindrical IK with 2&times;2 rear-flip slots, closed-loop potentiometer grasp verification, and E-Stop interlocks (<strong>42/42 pytest</strong> passing).
           </p>
           <div class="project-tags">
-            <span class="tag">C++20</span>
-            <span class="tag">pybind11</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">IDA* & PDBs</span>
-            <span class="tag">Beam Search</span>
+            <span class="tag">Raspberry Pi 5</span>
+            <span class="tag">OpenCV / ArUco</span>
+            <span class="tag">solvePnP</span>
+            <span class="tag">Analytical IK</span>
+            <span class="tag">USB-HID / UART</span>
           </div>
           <div class="project-actions">
-            <a href="https://github.com/ShubhamJain17r/Rubik-Cube-Solver" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/ShubhamJain17r/xarm-vision-pick-place" target="_blank" rel="noopener noreferrer">
               GitHub Repository ↗
             </a>
           </div>
@@ -160,17 +163,21 @@
         <!-- Project 3: 4-Tier Bare-Metal C++17 STM32 Stack -->
         <article class="project-item">
           <div class="project-header">
-            <h3 class="project-title">4-Tier Bare-Metal C++17 STM32 Robotics Stack</h3>
+            <h3 class="project-title">4-Tier Bare-Metal C++17 STM32 Real-Time Control Stack</h3>
             <span class="project-meta-label">Embedded C++17 & Control</span>
           </div>
+          <figure class="project-media">
+            <img src="assets/closed_loop_sim.gif" alt="Animated 1 kHz closed-loop line-follower simulation verifying conditional-integration PID recovery after lateral step disturbance" class="project-thumb">
+            <figcaption>Host-side 1 kHz closed-loop simulation using the actual Tier-3 C++17 PID & differential-drive headers (0 B heap).</figcaption>
+          </figure>
           <p class="project-description">
-            Zero-heap bare-metal C++17 stack (<code>constexpr</code> CMSIS register templates, <code>-fno-exceptions</code>, <code>-fno-rtti</code>) spanning MCU HAL, component drivers, host-testable algorithms (6/6 CTest passing), and a 180 MHz STM32F446RE line follower featuring circular DMA ADC1, hardware quadrature encoders, 20 kHz PWM, and 1 kHz discrete PID control.
+            Zero-heap bare-metal C++17 controller matching automotive ECU, servo-drive, and AMR patterns (<strong>34.3 KiB</strong> Flash / <strong>23.6 KiB</strong> Make <code>-O2</code>, <strong>3.2 KiB</strong> SRAM, <strong>0 heap symbols</strong> verified via <code>arm-none-eabi-nm</code>). Features CMSIS <code>constexpr</code> register templates, lock-free SPSC UART ring buffer, dedicated <code>ADC2</code> battery monitor isolating <code>ADC1</code> circular DMA, TIM3/TIM4 quadrature encoders, 20 kHz PWM, and 1 kHz conditional-integration PID (<strong>0.0% overshoot vs. 18.6% naive</strong>, <strong>6/6 CTest</strong> with <code>-Werror</code>).
           </p>
           <div class="project-tags">
             <span class="tag">Bare-Metal C++17</span>
             <span class="tag">STM32F446RE</span>
-            <span class="tag">CMSIS Templates</span>
             <span class="tag">Circular DMA</span>
+            <span class="tag">1 kHz PID</span>
             <span class="tag">CMake / CTest</span>
           </div>
           <div class="project-actions">
@@ -178,33 +185,7 @@
               STM32-Library (HAL) ↗
             </a>
             <a href="https://github.com/ShubhamJain17r/STM32-Line-Follower-Robot" target="_blank" rel="noopener noreferrer">
-              Line Follower Robot ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 4: NagarPulse UP -->
-        <article class="project-item">
-          <div class="project-header">
-            <h3 class="project-title">NagarPulse UP — Civic PWA & Dispatch Platform</h3>
-            <span class="project-meta-label">Full-Stack, GIS & Optimization</span>
-          </div>
-          <p class="project-description">
-            Hindi-first offline-capable Citizen PWA and 5-tab Municipal Command Dashboard built with Next.js, TypeScript, and PostgreSQL (Neon/PGlite). Combines H3 spatial clustering, explainable priority scoring, multimodal Gemini AI triage, Clarke-Wright + 2-Opt CVRP fleet routing, and MapLibre + deck.gl visualization (66 Vitest + 8 Playwright E2E tests).
-          </p>
-          <div class="project-tags">
-            <span class="tag">Next.js</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">H3 & CVRP</span>
-            <span class="tag">Gemini AI</span>
-          </div>
-          <div class="project-actions">
-            <a href="https://nagarpulse-theta.vercel.app" target="_blank" rel="noopener noreferrer">
-              Live Demo (Vercel) ↗
-            </a>
-            <a href="https://github.com/ShubhamJain17r/NagarPulse" target="_blank" rel="noopener noreferrer">
-              GitHub Repository ↗
+              Line Follower ECU ↗
             </a>
           </div>
         </article>
