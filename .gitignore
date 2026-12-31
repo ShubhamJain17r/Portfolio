@@ -1,7 +1,5 @@
-# Resume (Private - Do NOT push to GitHub)
+# Resume Sources & Build Artifacts (Private - Do NOT push to GitHub)
 resume/
-resume.*
-resume*
 *.tex
 *.pdf
 *.bak
@@ -17,6 +15,11 @@ resume*
 CLAIM_VERIFICATION.md
 MASTER_RESUME_STRATEGY.md
 CHANGELOG.md
+
+# Track compiled PDFs for live GitHub Pages download links
+!resume.pdf
+!resume_robotics.pdf
+!resume_swe.pdf
 
 # OS and Editor files
 .DS_Store
